@@ -6,8 +6,13 @@
  * @returns {boolean} whether the wizard can cast the spell
  */
 function canCastSpell(isSpellPrepared, hasScroll) {
-  // TODO
+  if (isSpellPrepared || hasScroll) return true;
+  else return false;
 }
+
+console.log(canCastSpell(true, false)); //spell prepared, does not have scroll
+console.log(canCastSpell(false, true)); // does not have spell prepared, does have scroll
+console.log(canCastSpell(false, false)); // does not have spell prepared, does not have scroll
 
 /**
  * A creature is hidden from an observer if it is actively hiding
@@ -17,8 +22,14 @@ function canCastSpell(isSpellPrepared, hasScroll) {
  * @returns {boolean} whether the creature is hidden from the observer
  */
 function isHidden(hiding, aware) {
-  // TODO
+  if (hiding || !aware) return true;
+  else return false;
 }
+
+console.log(isHidden(true, true)); // hiding and observer is not aware
+console.log(isHidden(true, false)); // hiding and observer is aware
+console.log(isHidden(false, true)); // not hiding and is not aware
+console.log(isHidden(false, false)); // not hiding and observer is aware
 
 /**
  * A strike hits if the attack value is greater than or equal
@@ -28,8 +39,11 @@ function isHidden(hiding, aware) {
  * @returns {boolean} whether the strike hits
  */
 function doesStrikeHit(attack, ac) {
-  // TODO
+  if (attack >= ac) return true;
+  else return false;
 }
+
+//got stuck on console log
 
 /**
  * A strike is a critical hit if the attack value is at least
@@ -39,8 +53,15 @@ function doesStrikeHit(attack, ac) {
  * @returns {boolean} whether the strike is a critical hit
  */
 function doesStrikeCrit(attack, ac) {
-  // TODO
+  if (attack >= ac + 10) return true;
+  else return false;
 }
+
+console.log(doesStrikeCrit(5, 7)); //hit is not 10 greater than ac - incorreclty returned true
+console.log(doesStrikeCrit(5, 15)); //hit is at least 10 greater than ac
+console.log(doesStrikeCrit(5, 5)); //hit is equal to ac - incorrectly returned true
+
+//assumed attack = 5, for console log. consulted gemini, I have ac in the incorrect position here
 
 /**
  * A creature can restore hit points (HP) by healing,
@@ -51,7 +72,9 @@ function doesStrikeCrit(attack, ac) {
  * @returns {number} total hit points after healing
  */
 function heal(maxHp, currentHp, healAmount) {
-  // TODO
+  let newHp = currentHp + healAmount;
+  if (newHP > maxHP) return maxHP;
+  else return newHP;
 }
 
 /**
@@ -71,7 +94,11 @@ function heal(maxHp, currentHp, healAmount) {
  * @returns {number} the character's proficiency bonus
  */
 function getProficiencyBonus(level, rank) {
-  // TODO
+  if (rank === "untrained") return 0;
+  else if (rank === "trained") return level + 2;
+  else if (rank === "expert") return level + 4;
+  else if (rank === "master") return level + 6;
+  else if (rank === "legendary") return level + 8;
 }
 
 /**
@@ -85,8 +112,12 @@ function getProficiencyBonus(level, rank) {
  * @returns {number} the cover bonus to AC
  */
 function getCoverBonus(behindObstacle, takingCover) {
-  // TODO
+  if (behindObstacle) return ac + 2;
+  if (takingCover) return ac + 4;
+  else return 0;
 }
+
+// go back and console log
 
 /**
  * A creature's current hit points (HP) is reduced by taking damage.
